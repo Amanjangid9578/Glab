@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Growth Lab | Ebooks & Courses</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="mobile-header">
+        <button id="menu-btn" class="icon-btn"><i class="fas fa-bars"></i></button>
+        <h2 class="logo-text">Growth Lab</h2>
+        <button class="icon-btn"><i class="fas fa-bell"></i></button>
+    </div>
+
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon"><i class="fas fa-leaf"></i></div>
+            <h2>Growth Lab</h2>
+        </div>
+        <ul class="nav-links">
+            <li class="active"><a href="#" id="nav-home"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="#"><i class="fas fa-book-open"></i> Catalog</a></li>
+            <li><a href="#"><i class="fas fa-heart"></i> Favorites</a></li>
+            <li><a href="#"><i class="fas fa-user"></i> Profile</a></li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        
+        <div id="home-view" class="view-section active">
+            <div class="header-section">
+                <h1>Unlock Your Potential</h1>
+                <p>Premium courses & ebooks to level up your skills.</p>
+            </div>
+
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="search-input" placeholder="Search for courses, ebooks...">
+            </div>
+
+            <div class="filter-container">
+                <button class="filter-btn active" data-filter="all">All Items</button>
+                <button class="filter-btn" data-filter="course">Courses</button>
+                <button class="filter-btn" data-filter="ebook">Ebooks</button>
+            </div>
+
+            <div id="product-grid" class="product-grid">
+                </div>
+        </div>
+
+        <div id="detail-view" class="view-section">
+            <button id="back-btn" class="back-btn"><i class="fas fa-chevron-left"></i></button>
+            <div class="detail-container">
+                <div class="detail-image-wrapper">
+                    <img id="detail-img" src="" alt="Product Image">
+                    <span id="detail-badge" class="badge"></span>
+                </div>
+                <div class="detail-info">
+                    <h2 id="detail-title"></h2>
+                    <div class="detail-stats">
+                        <span class="stat-pill"><i class="fas fa-star"></i> <span id="detail-rating"></span></span>
+                        <span class="stat-pill"><i class="fas fa-file-alt"></i> <span id="detail-pages"></span></span>
+                    </div>
+                    <div class="price-section">
+                        <h3 id="detail-price"></h3>
+                    </div>
+                    <p id="detail-description" class="description-text">
+                        Detailed description goes here. Elevate your learning with this premium resource designed for absolute growth.
+                    </p>
+                    <a href="#" id="checkout-btn" class="primary-btn" target="_blank">Checkout Now</a>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
