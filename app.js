@@ -1,7 +1,6 @@
-// We start with an empty array. It will fill up when we fetch the JSON.
 let products = []; 
 
-// DOM Elements (Keep these exactly the same as before)
+// DOM Elements
 const productGrid = document.getElementById('product-grid');
 const filterBtns = document.querySelectorAll('.filter-btn');
 const homeView = document.getElementById('home-view');
@@ -9,29 +8,48 @@ const detailView = document.getElementById('detail-view');
 const backBtn = document.getElementById('back-btn');
 const menuBtn = document.getElementById('menu-btn');
 const sidebar = document.getElementById('sidebar');
+const searchInput = document.getElementById('search-input'); // Your shiny new search bar
 
-// --- NEW FETCH LOGIC ---
+// State Variables
+let currentFilter = 'all';
+let searchQuery = '';
+
+// Fetch Logic
 async function loadProducts() {
     try {
         const response = await fetch('products.json');
         if (!response.ok) throw new Error("File not found! Are you running a local server?");
         
         products = await response.json();
-        renderGrid(); // Only render AFTER we have the data
+        renderGrid(); 
     } catch (error) {
         console.error("Buddy, you broke it:", error);
         productGrid.innerHTML = `<p style="color:red; text-align:center;">Failed to load products. Did you open this via a local server?</p>`;
     }
 }
 
-// Render Grid (Keep exactly the same as before)
-function renderGrid(filterType = 'all') {
+// Upgraded Render Grid (Handles Search + Filters)
+function renderGrid() {
     productGrid.innerHTML = ''; 
 
-    const filteredProducts = filterType === 'all' 
-        ? products 
-        : products.filter(p => p.type === filterType);
+    // Filter by category AND search text
+    const filteredProducts = products.filter(p => {
+        const matchesCategory = currentFilter === 'all' || p.type === currentFilter;
+        const matchesSearch = p.title.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchesCategory && matchesSearch;
+    });
 
+    // Show message if search fails
+    if (filteredProducts.length === 0) {
+        productGrid.innerHTML = `
+            <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--text-muted);">
+                <i class="fas fa-search" style="font-size: 2rem; margin-bottom: 10px; opacity: 0.5;"></i>
+                <p>No items found for "${searchQuery}". Try a different search!</p>
+            </div>`;
+        return;
+    }
+
+    // Render the actual cards
     filteredProducts.forEach(product => {
         const card = document.createElement('div');
         card.className = 'product-card';
@@ -50,7 +68,7 @@ function renderGrid(filterType = 'all') {
     });
 }
 
-// Open Detail View (Keep exactly the same as before)
+// Open Detail View
 function openDetails(id) {
     const product = products.find(p => p.id === id);
     if(!product) return;
@@ -75,24 +93,37 @@ function openDetails(id) {
     window.scrollTo(0,0);
 }
 
-// Event Listeners (Keep exactly the same as before)
+// --- Event Listeners ---
+
+// Listen to the search bar
+searchInput.addEventListener('input', (e) => {
+    searchQuery = e.target.value; 
+    renderGrid(); 
+});
+
+// Back button logic
 backBtn.addEventListener('click', () => {
     detailView.classList.remove('active');
     homeView.classList.add('active');
 });
 
+// Category filter buttons
 filterBtns.forEach(btn => {
     btn.addEventListener('click', (e) => {
         filterBtns.forEach(b => b.classList.remove('active'));
         e.target.classList.add('active');
-        renderGrid(e.target.dataset.filter);
+        
+        currentFilter = e.target.dataset.filter;
+        renderGrid();
     });
 });
 
+// Mobile menu toggle
 menuBtn.addEventListener('click', () => {
     sidebar.classList.toggle('open');
 });
 
+// Close sidebar on mobile when clicking outside
 document.addEventListener('click', (e) => {
     if (window.innerWidth <= 768) {
         if (!sidebar.contains(e.target) && !menuBtn.contains(e.target)) {
@@ -101,6 +132,5 @@ document.addEventListener('click', (e) => {
     }
 });
 
-// START THE ENGINE
-// Instead of calling renderGrid() directly, we call loadProducts()
+// Start the engine
 loadProducts();
