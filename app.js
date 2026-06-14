@@ -29,6 +29,7 @@ async function loadProducts() {
 }
 
 // Upgraded Render Grid (Handles Search + Filters)
+// Upgraded Render Grid (Handles Search, Filters, and Notes)
 function renderGrid() {
     productGrid.innerHTML = ''; 
 
@@ -55,12 +56,17 @@ function renderGrid() {
         card.className = 'product-card';
         card.onclick = () => openDetails(product.id);
         
+        // Figure out the correct label to display
+        let typeLabel = 'Notes';
+        if (product.type === 'ebook') typeLabel = 'Ebook';
+        if (product.type === 'course') typeLabel = 'Video Course';
+
         card.innerHTML = `
             ${product.headline ? `<span class="badge">${product.headline}</span>` : ''}
             <img src="${product.image}" alt="${product.title}" class="card-img">
             <div class="card-info">
                 <h3>${product.title}</h3>
-                <p>${product.type === 'ebook' ? 'Ebook' : 'Video Course'} • ${product.pages}</p>
+                <p>${typeLabel} • ${product.pages}</p>
                 <div class="card-price">${product.price}</div>
             </div>
         `;
