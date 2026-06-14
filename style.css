@@ -17,6 +17,11 @@
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
 }
 
+@font-face {
+        font-family: dewi;
+        src: url(Fonts/RFDewiExpanded-Bold.ttf);
+    }
+
 body {
     background-color: var(--bg-color);
     color: var(--text-main);
@@ -154,8 +159,17 @@ main {
 
 /* --- Home Grid & Filters --- */
 .header-section { margin-bottom: 30px; }
-.header-section h1 { font-size: 2.5rem; margin-bottom: 8px; }
-.header-section p { color: var(--text-muted); font-size: 1.1rem; }
+.header-section h1 { 
+    font-size: 2.5rem;
+     margin-bottom: 8px; 
+     font-family: dewi;
+    }
+
+.header-section p { 
+    color: var(--text-muted); 
+    font-size: 1.1rem; 
+    font-family: dewi;
+}
 
 
 /* --- Search Bar Styles --- */
@@ -427,10 +441,7 @@ main {
     }
 
 
-    @font-face {
-        font-family: dewi;
-        src: url(Fonts/RFDewiExpanded-Bold.ttf);
-    }
+    
 
 
     .header-section h1{ 
