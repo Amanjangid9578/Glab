@@ -423,10 +423,24 @@ main {
 
     .header-section{
         margin-left: 15px; 
+        
     }
+
+
+    @font-face {
+        font-family: dewi;
+        src: url(Fonts/RFDewiExpanded-Bold.ttf);
+    }
+
 
     .header-section h1{ 
         font-size: 1.8rem;
+        font-family: dewi;
+    }
+
+    .header-section p{
+        font-family: dewi;
+
     }
     
     /* 5. Two-column grid for mobile like your reference UI! */
