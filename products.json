@@ -53,5 +53,16 @@
         "headline": "Must Have",
         "pages": "15 Pages PDF",
         "rating": "4.9 (500 reviews)"
+    },
+    {
+        "id": 6,
+        "title": "MERN + UI/UX Ultimate Bundle",
+        "type": "bundle",
+        "price": "₹99.00",
+        "image": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=500&q=80",
+        "checkoutLink": "https://your-checkout-link.com/bundle",
+        "headline": "Save 20%",
+        "pages": "Course + Ebooks",
+        "rating": "5.0 (1.2k reviews)"
     }
 ]
