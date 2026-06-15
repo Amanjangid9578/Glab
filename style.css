@@ -74,7 +74,7 @@ body {
     }
 
 .logo-icon {
-    background-color: var(--accent-color);
+    /* background-color: var(--accent-color); */
     width: 40px;
     height: 40px;
     border-radius: 12px;
@@ -87,6 +87,7 @@ body {
 .logo-img{
     width: 40px;
     height: 40px;
+    mix-blend-mode: multiply;
 }
 
 .nav-links {
@@ -364,6 +365,53 @@ main {
 
 .primary-btn:hover { background-color: var(--accent-hover); }
 
+
+/* --- Footer Styles --- */
+.site-footer {
+    margin-top: 60px;
+    padding: 40px 0 20px 0;
+    border-top: 1px solid rgb(190, 190, 190); /* Subtle clean line */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.2rem;
+    color: var(--text-main);
+    font-weight: 700;
+}
+
+.made-with-love {
+    color: var(--text-muted);
+    font-family: dewi;
+    font-weight: 500;
+    font-size: 1.05rem;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(0,0,0,0.05);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+
+
+
+
 /* --- Responsive Design --- */
 @media (max-width: 900px) {
     .detail-container { flex-direction: column; }
@@ -471,6 +519,13 @@ main {
         left: 15px;
         padding: 4px 8px;
         font-size: 0.7rem;
+    }
+
+    /* Center the footer contents on mobile */
+    .footer-content {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
     }
 }
 
