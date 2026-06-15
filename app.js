@@ -57,9 +57,10 @@ function renderGrid() {
         card.onclick = () => openDetails(product.id);
         
         // Figure out the correct label to display
-        let typeLabel = 'Notes';
+       let typeLabel = 'Bundle'; // Default fallback
         if (product.type === 'ebook') typeLabel = 'Ebook';
         if (product.type === 'course') typeLabel = 'Video Course';
+        if (product.type === 'notes') typeLabel = 'Notes';
 
         card.innerHTML = `
             ${product.headline ? `<span class="badge">${product.headline}</span>` : ''}
