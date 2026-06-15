@@ -403,7 +403,6 @@ main {
 .footer-bottom {
     text-align: center;
     padding-top: 20px;
-    border-top: 1px solid rgba(0,0,0,0.05);
     color: var(--text-muted);
     font-size: 0.9rem;
 }
