@@ -211,7 +211,7 @@ main {
     display: flex;
     gap: 15px;
     margin-bottom: 30px;
-    overflow-x: auto;
+    flex-wrap: wrap;
     padding-bottom: 10px;
 }
 
