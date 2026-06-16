@@ -12,14 +12,14 @@
     },
     {
         "id": 2,
-        "title": "Fullstack MERN Mastery",
-        "type": "course",
+        "title": "Zero to Influencer . How to become a true Influencer.",
+        "type": "ebook",
         "price": "₹89.00",
         "image": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=500&q=80",
         "checkoutLink": "https://your-checkout-link.com/mern",
-        "headline": "Bestseller",
-        "pages": "32 Hours Video",
-        "rating": "4.9 (2.1k reviews)"
+        "headline": "New",
+        "pages": "100 Pages",
+        "rating": "4.5 (2.1k reviews)"
     },
     {
         "id": 3,
