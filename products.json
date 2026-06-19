@@ -1,6 +1,6 @@
 [   {
         "id": 1,
-        "title": "DSA Handwritten Notes. Data Structures and Algorithms. + Bonus Topicwise notes",
+        "title": "DSA Handwritten Notes + Bonus Topicwise notes",
         "type": "notes",
         "price": "₹45.00",
         "image": "https://i.ibb.co/F9JWXBp/DSA-cover-jpg.jpg",
@@ -30,38 +30,40 @@
         "headline": "New",
         "pages": "100 Pages",
         "rating": "4.5 (2.1k reviews)"
-    },
+    },
+
+
     {
         "id": 4,
-        "title": "The Freelance Developer Guide",
-        "type": "ebook",
-        "price": "Free",
-        "image": "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=500&q=80",
+        "title": "JAVA HandWritten Notes : Basic to Advanced. All topics covered.",
+        "type": "notes",
+        "price": "₹49.00",
+        "image": "https://i.ibb.co/tpG41TKg/javanotes-cover-pages-to-jpg-0001.jpg",
         "checkoutLink": "https://your-checkout-link.com/freelance",
-        "headline": "Free",
-        "pages": "85 Pages",
+        "headline": "New",
+        "pages": "115 Pages",
         "rating": "4.5 (45 reviews)"
     },
     {
         "id": 5,
-        "title": "MERN Interview Cheatsheet",
+        "title": "JavaScript HandWritten Notes : Basic to Advanced. All topics covered.",
         "type": "notes",
-        "price": "₹4.99",
-        "image": "https://images.unsplash.com/photo-1517842645767-c639042777db?w=500&q=80",
+        "price": "₹49.00",
+        "image": "https://i.ibb.co/F4VSqX5C/js-notes-cover-pages-to-jpg-0001.jpg",
         "checkoutLink": "https://your-checkout-link.com/notes",
         "headline": "Must Have",
-        "pages": "15 Pages PDF",
+        "pages": "120 Pages PDF",
         "rating": "4.9 (500 reviews)"
     },
     {
         "id": 6,
-        "title": "MERN + UI/UX Ultimate Bundle",
-        "type": "bundle",
-        "price": "₹99.00",
-        "image": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=500&q=80",
+        "title": "React HandWritten Notes : Basic to Advanced. All topics covered.",
+        "type": "notes",
+        "price": "₹39.00",
+        "image": "https://i.ibb.co/G6cV6cq/react-votes-cover-page-0001.jpg",
         "checkoutLink": "https://your-checkout-link.com/bundle",
         "headline": "Save 20%",
-        "pages": "Course + Ebooks",
-        "rating": "5.0 (1.2k reviews)"
+        "pages": "54 Pages",
+        "rating": "4.7 (56 reviews)"
     }
 ]
