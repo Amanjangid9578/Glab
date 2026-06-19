@@ -1,6 +1,16 @@
-[
-    {
+[   {
         "id": 1,
+        "title": "DSA Handwritten Notes. Data Structures and Algorithms. + Bonus Topicwise notes",
+        "type": "ebook",
+        "price": "₹45.00",
+        "image": "https://i.ibb.co/F9JWXBp/DSA-cover-jpg.jpg",
+        "checkoutLink": "https://your-checkout-link.com/dsa",
+        "headline": "Trending",
+        "pages": "18 Hours Video",
+        "rating": "4.8 (850 reviews)"
+    },
+    {
+        "id": 2,
         "title": "UI Design Principles with Illustrations eBook",
         "type": "ebook",
         "price": "₹69.00",
@@ -11,7 +21,7 @@
         "rating": "4.7 (112 reviews)"
     },
     {
-        "id": 2,
+        "id": 3,
         "title": "Zero to Influencer. A guide on How to become a true Influencer.",
         "type": "ebook",
         "price": "₹89.00",
@@ -20,18 +30,7 @@
         "headline": "New",
         "pages": "100 Pages",
         "rating": "4.5 (2.1k reviews)"
-    },
-    {
-        "id": 3,
-        "title": "Advanced Data Structures",
-        "type": "course",
-        "price": "₹45.00",
-        "image": "https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=500&q=80",
-        "checkoutLink": "https://your-checkout-link.com/dsa",
-        "headline": "Trending",
-        "pages": "18 Hours Video",
-        "rating": "4.8 (850 reviews)"
-    },
+    },
     {
         "id": 4,
         "title": "The Freelance Developer Guide",
