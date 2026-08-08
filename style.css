@@ -232,7 +232,7 @@ main {
     transition: all 0.2s;
     white-space: nowrap;
     border-style: solid;
-    border-width: 1.5px;
+    border-width: 1px;
     border-color: #343533;
 }
 
