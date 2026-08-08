@@ -1,0 +1,16 @@
+[
+    {
+        "code": "FREEBOOK",
+        "label": "ACCESS FILES",
+        "title": "Free Book Access",
+        "description": "Unlock the free resource bundle instantly.",
+        "link": "https://your-download-link.com/freebook"
+    },
+    {
+        "code": "FREECOURSE",
+        "label": "OPEN COURSE",
+        "title": "Free Course Access",
+        "description": "Get direct access to the free course materials.",
+        "link": "https://your-download-link.com/freecourse"
+    }
+]
