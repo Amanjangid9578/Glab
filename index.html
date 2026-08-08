@@ -12,7 +12,7 @@
     <div class="mobile-header">
         <button id="menu-btn" class="icon-btn"><i class="fas fa-bars"></i></button>
         <h2 class="logo-text"><span class="logo-text-a">GROWTH</span><span class="logo-text-b">LAB</span></h2>
-        <button class="icon-btn"><i class="fas fa-bell"></i></button>
+        <button class="icon-btn notification-trigger"><i class="fas fa-bell"></i><span class="notification-badge"></span></button>
     </div>
 
     <nav id="sidebar" class="sidebar">
@@ -33,9 +33,14 @@
         
         <div id="home-view" class="view-section active">
             <div class="header-section">
-                <h1>Learn. Build. Grow.</h1>
-                <p>Courses & eBooks to level up your skills.</p>
-                <p>Premium content but cheaper.</p>
+                <div class="header-top">
+                    <div>
+                        <h1>Learn. Build. Grow.</h1>
+                        <p>Courses & eBooks to level up your skills.</p>
+                        <p>Premium content but cheaper.</p>
+                    </div>
+                    
+                </div>
             </div>
 
             <div class="search-container">
@@ -76,6 +81,14 @@
                     </p>
                     <a href="#" id="checkout-btn" class="primary-btn" target="_blank">Buy Now</a>
                 </div>
+            </div>
+        </div>
+
+        <div id="notification-view" class="view-section">
+            <button id="notifications-back-btn" class="back-btn"><i class="fas fa-chevron-left"></i></button>
+            <div class="notification-page">
+                <h2>Notifications</h2>
+                <div id="notification-list" class="notification-list"></div>
             </div>
         </div>
 

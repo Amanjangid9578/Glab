@@ -6,21 +6,29 @@ const productGrid = document.getElementById('product-grid');
 const filterBtns = document.querySelectorAll('.filter-btn');
 const homeView = document.getElementById('home-view');
 const detailView = document.getElementById('detail-view');
+const notificationView = document.getElementById('notification-view');
+const aboutView = document.getElementById('about-view');
 const backBtn = document.getElementById('back-btn');
+const notificationsBackBtn = document.getElementById('notifications-back-btn');
 const menuBtn = document.getElementById('menu-btn');
 const sidebar = document.getElementById('sidebar');
 const searchInput = document.getElementById('search-input'); // Your shiny new search bar
+const notificationTriggers = document.querySelectorAll('.notification-trigger');
+const notificationBadges = document.querySelectorAll('.notification-badge');
+const notificationList = document.getElementById('notification-list');
 
 // State Variables
 let currentFilter = 'all';
 let searchQuery = '';
+let notifications = [];
 
 // Fetch Logic
 async function loadProducts() {
     try {
-        const [productsResponse, specialResponse] = await Promise.all([
+        const [productsResponse, specialResponse, notificationsResponse] = await Promise.all([
             fetch('products.json'),
-            fetch('special.json').catch(() => null)
+            fetch('special.json').catch(() => null),
+            fetch('notification.json').catch(() => null)
         ]);
 
         if (!productsResponse.ok) throw new Error("File not found! Are you running a local server?");
@@ -31,7 +39,12 @@ async function loadProducts() {
             specialConfig = Array.isArray(data) ? data : data.specialCodes || [];
         }
 
+        if (notificationsResponse && notificationsResponse.ok) {
+            notifications = await notificationsResponse.json();
+        }
+
         renderGrid();
+        renderNotificationBadge();
     } catch (error) {
         console.error("Buddy, you broke it:", error);
         productGrid.innerHTML = `<p style="color:red; text-align:center;">Failed to load products. Did you open this via a local server?</p>`;
@@ -102,6 +115,44 @@ function renderGrid() {
     });
 }
 
+function renderNotificationBadge() {
+    const count = notifications.length;
+    notificationBadges.forEach(badge => {
+        badge.innerText = count > 0 ? count : '';
+        badge.style.display = count > 0 ? 'inline-flex' : 'none';
+    });
+}
+
+function renderNotifications() {
+    notificationList.innerHTML = '';
+    if (notifications.length === 0) {
+        notificationList.innerHTML = `<div class="notification-empty">No notifications yet.</div>`;
+        return;
+    }
+
+    notifications.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'notification-card';
+        card.innerHTML = `
+            <div class="notification-card-header">
+                <h3>${item.title || 'Notification'}</h3>
+                <span class="notification-date">${item.date || ''}</span>
+            </div>
+            <p>${item.description || ''}</p>
+        `;
+        notificationList.appendChild(card);
+    });
+}
+
+function showNotifications() {
+    homeView.classList.remove('active');
+    detailView.classList.remove('active');
+    aboutView.classList.remove('active');
+    notificationView.classList.add('active');
+    renderNotifications();
+    window.scrollTo(0,0);
+}
+
 // Open Detail View
 function openDetails(id) {
     const product = products.find(p => p.id === id);
@@ -150,6 +201,16 @@ filterBtns.forEach(btn => {
         currentFilter = e.target.dataset.filter;
         renderGrid();
     });
+});
+
+// Notification button logic
+notificationTriggers.forEach(btn => {
+    btn.addEventListener('click', showNotifications);
+});
+
+notificationsBackBtn.addEventListener('click', () => {
+    notificationView.classList.remove('active');
+    homeView.classList.add('active');
 });
 
 // Mobile menu toggle
