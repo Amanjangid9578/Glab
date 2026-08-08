@@ -1,4 +1,5 @@
 let products = []; 
+let specialConfig = null;
 
 // DOM Elements
 const productGrid = document.getElementById('product-grid');
@@ -17,11 +18,20 @@ let searchQuery = '';
 // Fetch Logic
 async function loadProducts() {
     try {
-        const response = await fetch('products.json');
-        if (!response.ok) throw new Error("File not found! Are you running a local server?");
-        
-        products = await response.json();
-        renderGrid(); 
+        const [productsResponse, specialResponse] = await Promise.all([
+            fetch('products.json'),
+            fetch('special.json').catch(() => null)
+        ]);
+
+        if (!productsResponse.ok) throw new Error("File not found! Are you running a local server?");
+        products = await productsResponse.json();
+
+        if (specialResponse && specialResponse.ok) {
+            const data = await specialResponse.json();
+            specialConfig = Array.isArray(data) ? data : data.specialCodes || [];
+        }
+
+        renderGrid();
     } catch (error) {
         console.error("Buddy, you broke it:", error);
         productGrid.innerHTML = `<p style="color:red; text-align:center;">Failed to load products. Did you open this via a local server?</p>`;
@@ -32,6 +42,23 @@ async function loadProducts() {
 // Upgraded Render Grid (Handles Search, Filters, and Notes)
 function renderGrid() {
     productGrid.innerHTML = ''; 
+    const normalizedQuery = searchQuery.trim().toUpperCase();
+
+    const specialEntry = Array.isArray(specialConfig)
+        ? specialConfig.find(codeEntry => codeEntry.code?.toUpperCase() === normalizedQuery)
+        : null;
+
+    if (specialEntry && specialEntry.link) {
+        productGrid.innerHTML = `
+            <div class="product-card special-card">
+                <div class="card-info">
+                    <h3>${specialEntry.title || 'Free Book Access'}</h3>
+                    <p>${specialEntry.description || 'Tap below to access the special free files.'}</p>
+                    <button class="access-files-btn" onclick="window.open('${specialEntry.link}', '_blank')">${specialEntry.label || 'ACCESS FILES'}</button>
+                </div>
+            </div>`;
+        return;
+    }
 
     // Filter by category AND search text
     const filteredProducts = products.filter(p => {

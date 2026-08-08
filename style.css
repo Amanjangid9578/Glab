@@ -255,6 +255,38 @@ main {
     box-shadow: var(--shadow);
 }
 
+.special-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 240px;
+    text-align: center;
+    cursor: default;
+}
+
+.special-card .card-info {
+    gap: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.access-files-btn {
+    border: none;
+    background: var(--accent-color);
+    color: var(--text-main);
+    border-radius: 16px;
+    padding: 14px 22px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.access-files-btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+}
+
 .card-img {
     width: 100%;
     height: 200px;
